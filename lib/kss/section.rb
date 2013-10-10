@@ -28,6 +28,10 @@ module Kss
       @comment_sections ||= raw ? raw.split("\n\n") : []
     end
 
+    def type
+      type_comment
+    end
+
     # Public: The styleguide section for which this comment block references.
     #
     # Returns the section reference String (ex: "2.1.8").
@@ -46,7 +50,9 @@ module Kss
     def description
       comment_sections.reject do |section|
         section == section_comment ||
-        section == modifiers_comment
+        section == modifiers_comment ||
+        section == usage_comment ||
+        section == type_comment
       end.join("\n\n")
     end
 
@@ -76,7 +82,25 @@ module Kss
       modifiers
     end
 
+    def usage
+      usage = []
+
+      return usage unless usage_comment
+
+      usage_comment.split("\n")[1..-1].each do |line|
+        usage << line
+      end
+
+      usage
+    end
+
   private
+
+    def type_comment
+      comment_sections.find do |text|
+        text =~ Parser::TYPE_PATTERN
+      end.to_s
+    end
 
     def section_comment
       comment_sections.find do |text|
@@ -85,8 +109,17 @@ module Kss
     end
 
     def modifiers_comment
+      index = type_comment.empty? ? 1 : 2
+
+      comment_sections[index..-1].reject do |section|
+        section == section_comment ||
+        section == usage_comment
+      end.last
+    end
+
+    def usage_comment
       comment_sections[1..-1].reject do |section|
-        section == section_comment
+        section !~ Parser::USAGE_PATTERN
       end.last
     end
   end
