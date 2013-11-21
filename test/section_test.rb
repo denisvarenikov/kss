@@ -16,7 +16,20 @@ Your standard form button.
 Styleguide 2.1.1.
 comment
 
+    @mixin_comment_text = <<comment
+@mixin
+
+A mixin to apply border-radius.
+
+Usage:
+@include border-radius(5px);
+@include border-radius(2px 4px 2px 4px);
+
+Styleguide Mixins.BorderRadius.
+comment
+
     @section = Kss::Section.new(@comment_text, 'example.css')
+    @mixin_section = Kss::Section.new(@mixin_comment_text, 'mixin_example.css')
   end
 
   test "parses the description" do
@@ -45,4 +58,21 @@ comment
     assert_equal 'Buttons - Truly Lime', @section.section
   end
 
+  # tests for the mixin_section example
+
+  test "parses the section type as the first line prefixed with @" do
+    assert_equal "@mixin", @mixin_section.type
+  end
+
+  test "parses the section usage examples" do
+    assert_equal ["@include border-radius(5px);", "@include border-radius(2px 4px 2px 4px);"], @mixin_section.usage
+  end
+
+  test "parses the description for the mixin example" do
+    assert_equal "A mixin to apply border-radius.", @mixin_section.description
+  end
+
+  test "parses the styleguide reference for the mixin example" do
+    assert_equal 'Mixins.BorderRadius', @mixin_section.section
+  end
 end

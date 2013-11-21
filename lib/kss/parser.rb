@@ -3,6 +3,8 @@ module Kss
   # files and parses the KSS within them.
   class Parser
     STYLEGUIDE_PATTERN = (/(?<!No )Styleguide [[:alnum:]]/i).freeze
+    TYPE_PATTERN = (/@(.*)/).freeze
+    USAGE_PATTERN = (/Usage:(.*)/).freeze
 
     # Public: Returns a hash of Sections.
     attr_accessor :sections
