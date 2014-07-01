@@ -13,6 +13,8 @@ Your standard form button.
 .primary  - Indicates button is the primary action.
 .smaller  - A smaller button
 
+Compatible in IE6+, Firefox 2+, Safari 4+
+
 Styleguide 2.1.1.
 comment
 
@@ -43,6 +45,15 @@ comment
     @comment_text.gsub!('2.1.1', 'Buttons - Truly Lime')
     section = Kss::Section.new(@comment_text, 'example.css')
     assert_equal 'Buttons - Truly Lime', @section.section
+  end
+
+  test "parses the compatibility description" do
+    assert_equal 'Compatible in IE6+, Firefox 2+, Safari 4+', @section.compatibility
+  end
+
+  test "parses the untested compatibility description" do
+    @comment_text.gsub!('Compatible in IE6+, Firefox 2+, Safari 4+', 'Compatibility untested')
+    assert_equal 'Compatibility untested', @section.compatibility
   end
 
 end
