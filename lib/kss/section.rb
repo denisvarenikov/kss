@@ -46,9 +46,20 @@ module Kss
     def description
       comment_sections.reject do |section|
         section == section_comment ||
-        section == modifiers_comment
+        section == modifiers_comment ||
+        section == compatibility_comment
       end.join("\n\n")
     end
+
+    # Public: The compatibility section of a styleguide comment block.
+    #
+    # Returns the compatibility String.
+    def compatibility
+      comment_sections.find_all do |text|
+        text == compatibility_comment
+      end.join("\n")
+    end
+
 
     # Public: The modifiers section of a styleguide comment block.
     #
@@ -86,8 +97,15 @@ module Kss
 
     def modifiers_comment
       comment_sections[1..-1].reject do |section|
-        section == section_comment
+        section == section_comment ||
+        section == compatibility_comment
       end.last
+    end
+
+    def compatibility_comment
+      comment_sections.find do |text|
+        text =~ COMPATIBILITY_PATTERN
+      end.to_s
     end
   end
 end
