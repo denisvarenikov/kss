@@ -1,4 +1,4 @@
-# Knyle Style Sheets
+# Knyle Style Sheets [![Dependency Status](https://gemnasium.com/kneath/kss.png?travis)](https://gemnasium.com/kneath/kss)
 
 Inspired by [TomDoc](http://tomdoc.org), KSS attempts to provide a methodology for writing maintainable, documented CSS within a team. Specifically, KSS is a documentation specification and styleguide format. It is **not** a preprocessor, CSS framework, naming convention, or specificity guideline.
 
