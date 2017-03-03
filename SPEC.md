@@ -1,25 +1,34 @@
 # Knyle Style Sheets
 
-Inspired by [TomDoc](http://tomdoc.org), KSS attempts to provide a methodology for writing maintainable, documented CSS within a team. Specifically, KSS is a documentation specification and styleguide format. It is **not** a preprocessor, CSS framework, naming convention, or specificity guideline.
+KSS attempts to provide a methodology for writing maintainable, documented CSS within a team. Specifically, KSS is a documentation specification and style guide format. It is **not** a preprocessor, CSS framework, naming convention, or specificity guideline.
+
+However, there are several software projects that provide preprocessors that read and parse KSS-compliant documentation to produce full-blown style guides in HTML. Most of those implementations provide:
+
+1. a tool to generate a style guide by parsing CSS source files to find KSS docs, and
+2. a language-dependent API that represents the style guide as a data structure.
+
+This specification does not discuss those implementations.
 
 ## Purpose
 
-KSS is a set of guidelines to help you produce an HTML styleguide tied to CSS documentation that is nice to read in plain text, yet structured enough to be automatically extracted and processed by a machine. It is designed with CSS preprocessors (such as SCSS or LESS) in mind, and flexible enough to accommodate a multitude of CSS frameworks (such as YUI, Blueprint or 960).
+KSS is a set of guidelines to help you produce an HTML style guide tied to CSS documentation that is nice to read in plain text, yet structured enough to be automatically extracted and processed by a machine. It is designed with CSS preprocessors (such as Sass or LESS) in mind, and flexible enough to accommodate a multitude of CSS frameworks (such as Bootstrap or Foundation).
 
-KSS focuses on *how people work with CSS* — it does not define code structures, naming conventions, or methods for abstraction. It is important to understand that the styleguide format and documentation format are intrinsically tied to one another.
+KSS focuses on *how people work with CSS* — it does not define code structures, naming conventions, or methods for abstraction. It is important to understand that the style guide format and documentation format are intrinsically tied to one another.
 
 ## Style Documentation
 
-Unlike TomDoc, not every CSS rule should be documented. You should document a rule declaration when the rule can accurately describe a visual UI element in the styleguide. Each element should have one documentation block describing that particular UI element's various states.
+Not every CSS rule should be documented. You should document a rule declaration when the rule can accurately describe a visual UI element in the style guide. Each element should have one documentation block describing that particular UI element's various states.
 
-KSS documentation is hierarchical in nature — any documentation blocks at any point within the styleguide hierarchy apply to the documentation blocks beneath that level. This means that documentation for 2.1 applies to documentation for 2.1.3.
+KSS documentation is hierarchical in nature — any documentation block at any point within the style guide hierarchy applies to the documentation blocks beneath that level. This means that documentation for 2.1 applies to documentation for 2.1.3.
 
 ### Format
 
-The basic format for KSS documentation can be best explained in an example:
+The basic format for KSS documentation can be explained best in an example:
 
 ```css
 /*
+Star button
+
 A button suitable for giving stars to someone.
 
 :hover             - Subtle hover highlight.
@@ -27,22 +36,24 @@ A button suitable for giving stars to someone.
 .stars-given:hover - Subtle hover highlight on top of stars-given styling.
 .disabled          - Dims the button to indicate it cannot be used.
 
-Styleguide 2.1.3.
+Styleguide 2.1.3
 */
-a.button.star{
+.star-button {
   ...
 }
-a.button.star.stars-given{
+.star-button.stars-given {
   ...
 }
-a.button.star.disabled{
+.star-button.disabled {
   ...
 }
 ```
 
-When using a preprocessor that supports the functionality, use `//` to prefix your comment sections (SCSS example):
+When using a preprocessor that supports the functionality, use `//` to prefix your comment sections (Sass example):
 
 ```scss
+// Star button
+//
 // A button suitable for giving stars to someone.
 //
 // :hover             - Subtle hover highlight.
@@ -50,29 +61,41 @@ When using a preprocessor that supports the functionality, use `//` to prefix yo
 // .stars-given:hover - Subtle hover highlight on top of stars-given styling.
 // .disabled          - Dims the button to indicate it cannot be used.
 //
-// Styleguide 2.1.3.
-a.button.star{
+// Styleguide 2.1.3
+.star-button {
   ...
-  &.star-given{
+  &.stars-given {
     ...
   }
-  &.disabled{
+  &.disabled {
     ...
   }
 }
 ```
 
-Each KSS documentation block consists of three parts: a description of what the element does or looks like, a list of modifier classes or pseudo-classes and how they modify the element, and a reference to the element's position in the styleguide.
+Each KSS documentation block consists of two required parts and a few optional parts:
 
-### The description section
+1. a heading *(required)*
+2. a description of what the style does or looks like *(optional)*
+3. a list of modifier classes or pseudo-classes and how they modify the style *(optional)*
+4. a reference to the style's position in the style guide *(required)*
 
-The description should be plain sentences of what the CSS rule or hierarchy does and looks like. A good description gives guidance toward the application of elements the CSS rules style.
+### The heading and description sections
+
+The description should be plain sentences of what the CSS rule or hierarchy does or looks like. A good description gives guidance toward the application of elements the CSS rules style. The first paragraph in the description will be used as the heading for that style guide section.
+
+```scss
+// Activity feed
+//
+// A feed of activity items. Within each section, there should be many
+// articles which are the feed items.
+```
 
 CSS rules that depend on specific HTML structures should describe those structures using `<element#id.class:pseudo>` notation. For example:
 
 ```scss
 // A feed of activity items. Within each <section.feed>, there should be many
-// <article>s which are the  feed items.
+// <article>s which are the feed items.
 ```
 
 To describe the status of a set of rules, you should prefix the description with **Experimental** or **Deprecated**.
@@ -103,15 +126,15 @@ If the UI element you are documenting has multiple states or styles depending on
 
 ### The styleguide section
 
-If the UI element you are documenting has an example in the styleguide, you should reference it using the "Styleguide [ref]" syntax.
+If the UI element you are documenting has an example in the style guide, you should reference it using the "Styleguide [ref]" syntax.
 
 ```scss
 // Styleguide 2.1.3.
 ```
 
-References can be integer sections separated by periods. Each period denotes a hierarchy of the styleguide. Styleguide references can point to entire sections, a portion of the section, or a specific example.
+References can be integer sections separated by periods. Each period denotes a hierarchy of the style guide. Style guide references can point to entire sections, a portion of the section, or a specific example.
 
-References may also be period seperated word keys.  Leading words denote hierarchy.
+References may also be period seperated word keys. Leading words denote hierarchy.
 
 ```scss
 // Styleguide Forms.Checkboxes.
@@ -131,21 +154,25 @@ If there is no example, then you must note that there is no reference.
 
 ## Preprocessor Helper Documentation
 
-If you use a CSS preprocessor like SCSS or LESS, you should document all helper functions (sometimes called mixins).
+If you use a CSS preprocessor like Sass or LESS, you should document all helper code (like functions or mixins).
 
 ```scss
+// gradient($start, $end)
+//
 // Creates a linear gradient background, from top to bottom.
 //
 // $start - The color hex at the top.
 // $end   - The color hex at the bottom.
 //
 // Compatible in IE6+, Firefox 2+, Safari 4+.
-@mixin gradient($start, $end){
+//
+// Styleguide sass.mixins.gradient
+@mixin gradient($start, $end) {
   ...
 }
 ```
 
-Each documentation block should have a description section, parameters section, and compatibility section.  The description section follows the same guidelines as style documentation.
+Each documentation block should have a description section, parameters section, and compatibility section. The description section follows the same guidelines as style documentation.
 
 ### The parameters section
 
@@ -170,13 +197,13 @@ If you do not know the compatibility, you should state as such.
 // Compatibility untested.
 ```
 
-## Styleguide
+## Style guide
 
-In order to fully take advantage of KSS, you should create a living styleguide. A living styleguide is a *part of your application* and includes all of the CSS, Javascript, and layout the rest of your application does.
+In order to fully take advantage of KSS, you should create a living style guide. A living style guide is a *part of your application* and includes all of the CSS, Javascript, and layout the rest of your application does.
 
 ### Organization
 
-The styleguide should be organized by numbered sections. These sections can go as deep as you like. Every element should have a numbered section to refer to. For example:
+The style guide should be organized by numbered sections. These sections can go as deep as you like. Every element should have a numbered section to refer to. For example:
 
     1. Buttons
       1.1 Form Buttons
@@ -192,14 +219,18 @@ The styleguide should be organized by numbered sections. These sections can go a
       4.1 Number tables
       4.2 Diagram tables
 
-The goal here is to create an organizational structure that is flexible, but  rigid enough to be machine processed and referenced inside of documentation.
+The goal here is to create an organizational structure that is flexible, but rigid enough to be machine processed and referenced inside of documentation.
 
 ### Example
 
-This styleguide is automatically generated from KSS documentation using the ruby library.
+This style guide is automatically generated from KSS documentation using the ruby library.
 
 ![](http://share.kyleneath.com/captures/Styleguide_-_GitHub_Team-20111202-160539.png)
 
-The actual templates generating the styleguide just reference the Styleguide section and example HTML. The modified states are generated automatically. Refer to the README for more information on how to generate styleguides using the KSS ruby library.
+The actual templates generating the style guide just reference the Styleguide section and example HTML. The modified states are generated automatically. Refer to the README for more information on how to generate style guides using the KSS ruby library.
 
-Overall, keep in mind that styleguides should adapt to the application they are referencing and be easy to maintain and as automatic as possible.
+Overall, keep in mind that style guides should adapt to the application they are referencing and be easy to maintain and as automatic as possible.
+
+### Acknowledgements
+
+KSS was inspired by [TomDoc](http://tomdoc.org).
