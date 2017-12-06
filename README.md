@@ -100,7 +100,7 @@ The library is also fully TomDoc'd, completing the circle of life.
 
 ## Generating styleguides
 
-The documenting syntax and ruby library are intended to generate styleguides automatically. To do this, you'll need to leverage a small javascript library that generates class styles for pseudo-class styles (`:hover`, `:disabled`, etc).
+The documenting syntax and ruby library are intended to generate styleguides automatically. To do this, you'll need to leverage a small JavaScript library that generates class styles for pseudo-class styles (`:hover`, `:disabled`, etc).
 
 * [kss.coffee](https://github.com/kneath/kss/blob/master/lib/kss.coffee)
 * [kss.js](https://github.com/kneath/kss/blob/master/example/public/javascripts/kss.js) (compiled js)
